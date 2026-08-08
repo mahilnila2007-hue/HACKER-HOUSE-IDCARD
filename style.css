@@ -1,0 +1,689 @@
+/* ==========================================================================
+   Frame In Goa – Hacker House Goa 2026
+   Mobile-First Design System
+   Aesthetic: Apple x Linear x Vercel x Stripe x Tropical Goa Luxury
+   ========================================================================== */
+
+:root {
+  --bg-main: #060816;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-hover: rgba(255, 255, 255, 0.09);
+  --bg-glass: rgba(12, 16, 36, 0.65);
+  --bg-glass-solid: rgba(12, 16, 36, 0.92);
+  
+  --accent-orange: #FF8A00;
+  --accent-pink: #FF2E88;
+  --accent-blue: #2DD4FF;
+  
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-gradient: linear-gradient(135deg, #FF8A00, #FF2E88, #2DD4FF);
+  
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-glow: 0 0 30px rgba(255, 46, 136, 0.25);
+  --shadow-orange: 0 0 25px rgba(255, 138, 0, 0.3);
+  --shadow-blue: 0 0 25px rgba(45, 212, 255, 0.3);
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Safe area for notched phones */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Base Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-family);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* Background Video & Gradient Overlay */
+.video-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: -2;
+  overflow: hidden;
+}
+
+#bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.95) contrast(1.1) saturate(1.3);
+}
+
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 30%, rgba(6, 8, 22, 0.15) 0%, rgba(6, 8, 22, 0.5) 75%, rgba(6, 8, 22, 0.85) 100%),
+              linear-gradient(180deg, rgba(6, 8, 22, 0.3) 0%, rgba(6, 8, 22, 0.15) 50%, rgba(6, 8, 22, 0.7) 100%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   Navigation Bar – Mobile Compact
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: calc(56px + var(--safe-top));
+  padding: var(--safe-top) 1rem 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glass);
+  transition: var(--transition-fast);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-pink));
+  color: #fff;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Hide desktop nav links — mobile only */
+.nav-links {
+  display: none;
+}
+
+/* Nav CTA button */
+.navbar .btn-primary {
+  min-height: 36px !important;
+  padding: 0.4rem 1rem !important;
+  font-size: 0.8rem !important;
+  border-radius: var(--radius-full);
+}
+
+/* ============================================================
+   Layout Container
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ============================================================
+   Hero Section – Mobile Optimized
+   ============================================================ */
+.hero {
+  min-height: 85vh;
+  min-height: 85dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: calc(var(--safe-top) + 2rem);
+  padding-bottom: 2rem;
+}
+
+/* ============================================================
+   Hero Brand Logo – Hacker House Goa 2026
+   ============================================================ */
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* HH Hexagon Badge */
+.hh-badge {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 138, 0, 0.15), rgba(255, 46, 136, 0.15));
+  border: 2px solid var(--accent-orange);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  margin-bottom: 0.5rem;
+  animation: badgeGlow 3s ease-in-out infinite alternate;
+  text-shadow: 0 0 10px rgba(255, 138, 0, 0.6);
+}
+
+@keyframes badgeGlow {
+  0% { filter: drop-shadow(0 0 4px rgba(255, 138, 0, 0.3)); }
+  100% { filter: drop-shadow(0 0 14px rgba(255, 138, 0, 0.6)); }
+}
+
+/* Large Brand Title – "HACKER HOUSE" */
+.brand-title {
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #FFD9A0 30%,
+    #FF8A00 60%,
+    #FF5E3A 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 12px rgba(255, 138, 0, 0.35));
+  margin: 0;
+  padding: 0;
+}
+
+/* "GOA 2026" location with decorative lines */
+.brand-location {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.brand-line {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-orange), transparent);
+  animation: lineGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes lineGlow {
+  0% { opacity: 0.4; width: 30px; }
+  100% { opacity: 1; width: 48px; }
+}
+
+.brand-goa {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+  text-shadow: 0 0 20px rgba(255, 138, 0, 0.5);
+}
+
+/* Tagline below brand */
+.hero-tagline {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #FFFFFF 20%, var(--accent-orange) 50%, var(--accent-pink) 75%, var(--accent-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+  font-weight: 400;
+  line-height: 1.7;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* ============================================================
+   Buttons – Mobile Touch Targets
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+  width: 100%;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-pink));
+  color: #FFFFFF;
+  box-shadow: var(--shadow-orange);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  filter: brightness(0.9);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(12px);
+}
+
+.btn-secondary:active {
+  background: var(--bg-card-hover);
+  transform: scale(0.97);
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, #0072FF, var(--accent-blue));
+  color: #FFFFFF;
+  box-shadow: var(--shadow-blue);
+}
+
+.btn-blue:active {
+  transform: scale(0.97);
+  filter: brightness(0.9);
+}
+
+/* ============================================================
+   Generator Section
+   ============================================================ */
+.generator-section {
+  padding: 1.5rem 0 3rem;
+}
+
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border-gradient);
+}
+
+/* ============================================================
+   Mode Switcher Tabs
+   ============================================================ */
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border-glass);
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.75rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  touch-action: manipulation;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(255, 138, 0, 0.2), rgba(255, 46, 136, 0.2));
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 138, 0, 0.4);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   Form Layout – Single Column (Mobile)
+   ============================================================ */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ============================================================
+   Upload Area
+   ============================================================ */
+.upload-zone {
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.upload-zone:active, .upload-zone.dragover {
+  border-color: var(--accent-orange);
+  background: rgba(255, 138, 0, 0.05);
+  box-shadow: 0 0 20px rgba(255, 138, 0, 0.15);
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 138, 0, 0.1);
+  color: var(--accent-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.upload-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.upload-subtext {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.image-preview-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================================
+   Input Fields
+   ============================================================ */
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-control {
+  width: 100%;
+  height: 48px;
+  padding: 0 1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: var(--transition-fast);
+  -webkit-appearance: none;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 15px rgba(255, 46, 136, 0.25);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   Preview Section – Single Column Stack
+   ============================================================ */
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.canvas-wrapper {
+  width: 100%;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-glow);
+  border: 1px solid var(--border-glass);
+  background: #060816;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#resultCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+#resultCanvas.canvas-visible {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ============================================================
+   Toast Notification – Mobile Bottom Center
+   ============================================================ */
+.toast-notification {
+  position: fixed;
+  bottom: calc(1.25rem + var(--safe-bottom));
+  left: 1rem;
+  right: 1rem;
+  z-index: 200;
+  background: linear-gradient(135deg, rgba(6, 8, 22, 0.95), rgba(12, 16, 36, 0.95));
+  border: 1px solid var(--accent-orange);
+  box-shadow: 0 10px 30px rgba(255, 138, 0, 0.3);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: translateY(120px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(12px);
+}
+
+.toast-notification.toast-show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ============================================================
+   Loading Spinner Overlay
+   ============================================================ */
+.spinner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(6, 8, 22, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.spinner-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-left-color: var(--accent-orange);
+  border-top-color: var(--accent-pink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 0.75rem;
+}
+
+.spinner-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px rgba(255, 138, 0, 0.2); }
+  100% { box-shadow: 0 0 25px rgba(255, 138, 0, 0.5); }
+}
+
+/* ============================================================
+   Footer – Mobile
+   ============================================================ */
+.footer {
+  padding: 2rem 0 calc(2rem + var(--safe-bottom));
+  border-top: 1px solid var(--border-glass);
+  background: rgba(6, 8, 22, 0.8);
+  backdrop-filter: blur(12px);
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.footer a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
