@@ -199,16 +199,16 @@ function cropFace(img, box) {
   const faceCenterX = box.x + box.width / 2;
   const faceCenterY = box.y + box.height / 2;
 
-  // Set crop size to ~2.0x face size for a tight portrait (face prominent in circle)
-  let cropSize = Math.max(box.width, box.height) * 2.0;
+  // Set crop size to ~2.5x face size for natural portrait fill
+  let cropSize = Math.max(box.width, box.height) * 2.5;
 
   // Ensure crop size does not exceed image dimensions
   const maxDim = Math.min(img.width, img.height);
   if (cropSize > maxDim) cropSize = maxDim;
 
-  // Position crop box: face center at 45% from top for natural portrait framing
+  // Position crop: face center at 40% from top for head+shoulder framing
   let cropX = faceCenterX - cropSize / 2;
-  let cropY = faceCenterY - cropSize * 0.45;
+  let cropY = faceCenterY - cropSize * 0.40;
 
   // Clamp within image bounds
   if (cropX < 0) cropX = 0;
@@ -263,29 +263,29 @@ async function generateBuilderPass() {
   const canvas = document.getElementById('resultCanvas');
   const ctx = canvas.getContext('2d');
 
-  // ID Card Template Dimensions: 1086 x 1448
-  canvas.width = 1086;
-  canvas.height = 1448;
+  // CORRECT Template Dimensions: 1024 x 1536
+  canvas.width = 1024;
+  canvas.height = 1536;
 
   // Load Template Image
   const templateImg = new Image();
   templateImg.src = 'assets/idcard.png';
   await new Promise(r => templateImg.onload = r);
 
-  // Draw Template Background
-  ctx.drawImage(templateImg, 0, 0, 1086, 1448);
+  // Draw Template at correct native size
+  ctx.drawImage(templateImg, 0, 0, 1024, 1536);
 
-  // Photo Circle Parameters (measured via pixel analysis of template)
-  const centerX = 272;
-  const centerY = 441;
-  const holeRadius = 204;   // Slightly larger than blue fill edge (194-203) to remove ALL blue
-  const drawRadius = 215;   // Photo draw size extends behind the neon ring for seamless framing
+  // Photo Circle Parameters (measured from 1024x1536 template)
+  // Blue fill center: x=262, y=468 | Blue fill radius: ~196
+  const centerX = 262;
+  const centerY = 468;
+  const holeRadius = 200;   // Covers all blue fill + margin
+  const drawRadius = 215;   // Photo extends behind the neon ring
 
-  // Crop Face with tight portrait zoom
+  // Crop Face with wider portrait framing
   const croppedCanvas = cropFace(uploadedImageElement, detectedFaceBox);
 
-  // Step 1: Cut a circle hole in the template to remove the blue fill
-  // (destination-out erases existing pixels within the circle)
+  // Step 1: Cut a circle hole to remove the blue fill
   ctx.save();
   ctx.globalCompositeOperation = 'destination-out';
   ctx.beginPath();
@@ -294,80 +294,46 @@ async function generateBuilderPass() {
   ctx.restore();
 
   // Step 2: Draw the photo BEHIND the template (visible through the hole)
-  // (destination-over draws new content behind existing content)
   ctx.save();
   ctx.globalCompositeOperation = 'destination-over';
   ctx.drawImage(croppedCanvas, centerX - drawRadius, centerY - drawRadius, drawRadius * 2, drawRadius * 2);
   ctx.restore();
 
-  // Reset composite mode to normal
+  // Reset composite mode
   ctx.globalCompositeOperation = 'source-over';
 
-  // Patch Placeholder Text Backgrounds (Cover existing placeholder text in idcard.png)
-  
-  // 1. NAME patch background gradient (covering old YOUR NAME text at Y: 735..792)
-  const nameGrad = ctx.createLinearGradient(66, 735, 66, 792);
-  nameGrad.addColorStop(0, '#120924');
-  nameGrad.addColorStop(1, '#0b081c');
-  ctx.fillStyle = nameGrad;
-  ctx.fillRect(66, 735, 420, 56);
+  // Patch NAME and STACK placeholder text only
+  // BG color #000613 sampled from template left edge
 
-  // 2. STACK patch background gradient (covering old Your Stack / Role text at Y: 855..905)
-  const stackGrad = ctx.createLinearGradient(66, 855, 66, 905);
-  stackGrad.addColorStop(0, '#09081c');
-  stackGrad.addColorStop(1, '#050716');
-  ctx.fillStyle = stackGrad;
-  ctx.fillRect(66, 855, 420, 50);
+  // 1. NAME patch: old "YOUR NAME" text at y=758-800
+  ctx.fillStyle = '#000613';
+  ctx.fillRect(55, 755, 410, 50);
 
-  // 3. BUILDER TITLE Pill Box patch (covering old pill box at Y: 945..1022)
-  ctx.fillStyle = '#050716';
-  ctx.fillRect(66, 945, 420, 78);
+  // 2. STACK patch: old "Your Stack / Role" text at y=850-875
+  ctx.fillStyle = '#000613';
+  ctx.fillRect(55, 847, 410, 30);
 
   // Read Inputs
   const nameVal = document.getElementById('nameInput').value.trim() || 'Alex Rivera';
   const stackVal = document.getElementById('stackInput').value.trim() || 'Full Stack & AI Architect';
 
-  // Render Name Text at exact Y = 762
+  // Render Name Text
   ctx.fillStyle = '#FFFFFF';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
 
-  let nameFontSize = 38;
-  if (nameVal.length > 16) nameFontSize = 30;
-  if (nameVal.length > 22) nameFontSize = 24;
+  let nameFontSize = 36;
+  if (nameVal.length > 16) nameFontSize = 28;
+  if (nameVal.length > 22) nameFontSize = 22;
   ctx.font = `900 ${nameFontSize}px Inter, sans-serif`;
-  ctx.fillText(nameVal.toUpperCase(), 72, 762);
+  ctx.fillText(nameVal.toUpperCase(), 65, 780);
 
-  // Render Stack / Role Text at exact Y = 880
+  // Render Stack / Role Text
   ctx.fillStyle = '#2DD4FF';
-  let stackFontSize = 24;
-  if (stackVal.length > 25) stackFontSize = 19;
+  let stackFontSize = 22;
+  if (stackVal.length > 25) stackFontSize = 18;
   ctx.font = `600 ${stackFontSize}px Inter, sans-serif`;
-  ctx.fillText(stackVal, 72, 880);
-
-  // Render Builder Title Pill Box (Centered at X: 70..480, Y: 952..1016)
-  const pillX = 70;
-  const pillY = 952;
-  const pillW = 410;
-  const pillH = 64;
-
-  // Draw Gradient Pill
-  const pillGrad = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY);
-  pillGrad.addColorStop(0, '#FF8A00');
-  pillGrad.addColorStop(1, '#FF2E88');
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(pillX, pillY, pillW, pillH, 32);
-  ctx.fillStyle = pillGrad;
-  ctx.fill();
-  ctx.restore();
-
-  // Draw Title Text inside Pill
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 22px Inter, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(`★  ${currentPassTitle.toUpperCase()}`, pillX + pillW / 2, pillY + pillH / 2 + 1);
+  ctx.fillText(stackVal, 65, 863);
 }
 
 // Generate Profile Frame Canvas (1080 x 1080)
